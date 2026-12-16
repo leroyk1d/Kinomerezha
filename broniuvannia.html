@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Онлайн-бронювання квитків: оберіть місця на схемі залу, застосуйте промокод і отримайте код бронювання.">
+  <title>Бронювання | Кіномережа</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('kino.theme'));document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <script src="api.js" defer></script><script src="common.js" defer></script><script src="booking.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Кіномережа</a>
+      <nav aria-label="Головне меню"><a href="index.html">Афіша</a><a href="rozklad.html">Розклад сеансів</a><a href="kinoteatry.html">Кінотеатри</a><a href="novyny.html">Новини</a><a href="broniuvannia.html" aria-current="page">Бронювання</a><a href="moi-bronyuvannia.html">Мої бронювання<span class="badge" id="bookings-badge" hidden></span></a><a href="dopomoha.html">Допомога</a><button type="button" class="theme" id="theme-toggle" aria-pressed="false">Тема</button></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Київ · демонстраційні сеанси</p>
+    <h1>Бронювання</h1>
+    <p id="booking-session"></p>
+    <p class="other">Інші сеанси цього дня: <span id="other-times" class="times"></span></p>
+    <div class="booking-grid">
+      <section aria-label="Схема залу">
+        <p class="screen">Екран</p>
+        <div id="seats"></div>
+        <p class="legend"><span class="sw free"></span>вільні <span class="sw vip"></span>VIP (+30 грн) <span class="sw taken"></span>зайняті <span class="sw sel"></span>обрані · до 6 місць · після 18:00 +20 грн</p>
+      </section>
+      <section class="booking-summary">
+        <h2 id="booking-title" tabindex="-1">Ваше бронювання</h2>
+        <div aria-live="polite">
+          <p id="selection">Оберіть місця в залі</p>
+          <p id="quantity"></p>
+          <p id="discount"></p>
+          <p class="total" id="total">0 грн</p>
+        </div>
+        <button type="button" class="linkish" id="clear-sel" hidden>Скинути вибір</button>
+        <form id="booking-form" novalidate>
+          <div class="field promo"><label for="promo">Промокод</label><div><input id="promo" autocomplete="off"><button type="button" class="button ghost" id="promo-apply">ОК</button></div><p id="promo-msg" class="hint"></p></div>
+          <div class="field"><label for="name">Ім’я</label><input id="name" autocomplete="name" aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+          <div class="field"><label for="phone">Телефон</label><input id="phone" type="tel" autocomplete="tel" aria-describedby="phone-err"><p class="err" id="phone-err"></p></div>
+          <div class="field"><label for="email">Email (необов’язково)</label><input id="email" type="email" autocomplete="email" aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+          <button class="button confirm" id="confirm" type="submit" disabled>Забронювати</button>
+        </form>
+        <div id="ticket" class="ticket-box" hidden></div>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+
+    <noscript><p class="empty">Для роботи сайту увімкніть JavaScript.</p></noscript>
+  </main>
+  <footer><div class="wrap">Кіномережа · Навчальний сайт · Розклад і бронювання демонстраційні · <a href="admin.html">Адмін-панель</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Опис фільму, цікаві факти, розклад сеансів і бронювання квитків.">
+  <title>Фільм | Кіномережа</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('kino.theme'));document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <script src="api.js" defer></script><script src="common.js" defer></script><script src="film.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Кіномережа</a>
+      <nav aria-label="Головне меню"><a href="index.html">Афіша</a><a href="rozklad.html">Розклад сеансів</a><a href="kinoteatry.html">Кінотеатри</a><a href="novyny.html">Новини</a><a href="broniuvannia.html">Бронювання</a><a href="moi-bronyuvannia.html">Мої бронювання<span class="badge" id="bookings-badge" hidden></span></a><a href="dopomoha.html">Допомога</a><button type="button" class="theme" id="theme-toggle" aria-pressed="false">Тема</button></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="index.html">Афіша</a><span aria-hidden="true"> › </span><span id="crumb">Фільм</span></nav>
+    <h1 id="film-title">Фільм</h1>
+    <p class="lead" id="film-lead"></p>
+    <div class="layout">
+      <article class="main-col" id="film-article"></article>
+      <aside class="sidebar" id="film-side" aria-label="Про фільм"></aside>
+    </div>
+    <section class="more" aria-labelledby="more-h"><h2 id="more-h">Дивіться також</h2><div class="more-grid" id="more"></div></section>
+    <noscript><p class="empty">Для роботи сайту увімкніть JavaScript.</p></noscript>
+  </main>
+  <footer><div class="wrap">Кіномережа · Навчальний сайт · Розклад і бронювання демонстраційні · <a href="admin.html">Адмін-панель</a></div></footer>
+</body>
+</html>

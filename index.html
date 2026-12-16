@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Афіша кінотеатрів «Панорама» і «Промінь»: мультфільми Pixar «ВОЛЛ·І», «Історія іграшок» та «Рататуй». Розклад на тиждень і онлайн-бронювання місць.">
+  <title>Афіша | Кіномережа</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('kino.theme'));document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <script src="api.js" defer></script><script src="common.js" defer></script><script src="afisha.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Кіномережа</a>
+      <nav aria-label="Головне меню"><a href="index.html" aria-current="page">Афіша</a><a href="rozklad.html">Розклад сеансів</a><a href="kinoteatry.html">Кінотеатри</a><a href="novyny.html">Новини</a><a href="broniuvannia.html">Бронювання</a><a href="moi-bronyuvannia.html">Мої бронювання<span class="badge" id="bookings-badge" hidden></span></a><a href="dopomoha.html">Допомога</a><button type="button" class="theme" id="theme-toggle" aria-pressed="false">Тема</button></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Київ · демонстраційні сеанси</p>
+    <h1>Афіша</h1>
+    <p class="lead"><strong>Мультфільми Pixar на великому екрані.</strong> Оберіть фільм, перегляньте <a href="rozklad.html">розклад на тиждень</a> і забронюйте місця за дві хвилини — з промокодом <strong>KINO10</strong> дешевше на 10 %.</p>
+    <div class="actions cta"><a class="button" href="rozklad.html">Розклад сеансів</a><a class="button ghost" href="dopomoha.html">Як забронювати</a></div>
+    <div class="layout">
+      <section class="main-col" aria-label="Фільми в прокаті">
+        <div class="toolbar" role="search">
+          <label>Пошук<input id="q" type="search" placeholder="Назва або опис"></label>
+          <label>Жанр<select id="genre"><option value="">Усі жанри</option></select></label>
+          <label>Сортування<select id="sort"><option value="">За замовчуванням</option><option value="title">За назвою</option><option value="year">Новіші спочатку</option><option value="min">За тривалістю</option></select></label>
+          <label class="check"><input id="only-fav" type="checkbox"> Лише обране</label>
+          <button type="button" class="button ghost" id="reset">Скинути</button>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="film-grid" id="film-grid"></div>
+      </section>
+      <aside class="sidebar" aria-label="Додатково">
+        <section class="side-block"><h2>Найближчі сеанси</h2><ul class="side-list" id="today"></ul></section>
+        <section class="side-block"><h2>Ціни</h2><ul class="side-list plain"><li>«Панорама» — від <strong>160 грн</strong></li><li>«Промінь» — від <strong>140 грн</strong></li><li>Після 18:00 — +20 грн</li><li>VIP-місця — +30 грн</li></ul><a href="dopomoha.html">Докладніше про ціни</a></section>
+        <section class="side-block"><h2>Новини</h2><ul class="side-list" id="side-news"></ul><a href="novyny.html">Усі новини</a></section>
+      </aside>
+    </div>
+    <noscript><p class="empty">Для роботи сайту увімкніть JavaScript.</p></noscript>
+  </main>
+  <footer><div class="wrap">Кіномережа · Навчальний сайт · Розклад і бронювання демонстраційні · <a href="admin.html">Адмін-панель</a></div></footer>
+</body>
+</html>

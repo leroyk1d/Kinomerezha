@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Розклад сеансів на 7 днів у кінотеатрах «Панорама» та «Промінь» із кількістю вільних місць і цінами.">
+  <title>Розклад сеансів | Кіномережа</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('kino.theme'));document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <script src="api.js" defer></script><script src="common.js" defer></script><script src="schedule.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Кіномережа</a>
+      <nav aria-label="Головне меню"><a href="index.html">Афіша</a><a href="rozklad.html" aria-current="page">Розклад сеансів</a><a href="kinoteatry.html">Кінотеатри</a><a href="novyny.html">Новини</a><a href="broniuvannia.html">Бронювання</a><a href="moi-bronyuvannia.html">Мої бронювання<span class="badge" id="bookings-badge" hidden></span></a><a href="dopomoha.html">Допомога</a><button type="button" class="theme" id="theme-toggle" aria-pressed="false">Тема</button></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Київ · демонстраційні сеанси</p>
+    <h1>Розклад сеансів</h1>
+    <div class="toolbar">
+      <label>Кінотеатр<select id="f-cinema"></select></label>
+      <label>Фільм<select id="f-film"><option value="">Усі фільми</option></select></label>
+    </div>
+    <div class="tabs" id="date-tabs" role="group" aria-label="Дата сеансу"></div>
+    <p id="schedule-location" class="loc"></p>
+    <div class="schedule" id="schedule-list"></div>
+
+    <noscript><p class="empty">Для роботи сайту увімкніть JavaScript.</p></noscript>
+  </main>
+  <footer><div class="wrap">Кіномережа · Навчальний сайт · Розклад і бронювання демонстраційні · <a href="admin.html">Адмін-панель</a></div></footer>
+</body>
+</html>
